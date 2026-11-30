@@ -9,7 +9,7 @@ test('reads all nine generated ZIP packages without inflating entries', async ()
     const data = readFileSync('docs/downloads/' + name);
     const files = await readZip(new Blob([data]));
     assert.equal(files.length, 1);
-    assert.ok(files.some(file => file.path === 'بررسی مستندات پروژه.cmd' && file.size > 1000));
+    assert.ok(files.some(file => file.path === 'بررسی مستندات پروژه.html' && file.size > 1000));
   }
 });
 
