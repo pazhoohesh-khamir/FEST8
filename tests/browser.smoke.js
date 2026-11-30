@@ -58,7 +58,7 @@ async function main() {
 
     for (const track of tracks) {
       const extracted = join(temp, track.id);
-      await page.goto(pathToFileURL(join(extracted, 'بررسی پرونده.html')).href);
+      await page.goto(pathToFileURL(join(extracted, 'بررسی مستندات پروژه.html')).href);
       assert.equal(await page.locator('#track').count(), 0);
       assert.equal(await page.locator('.track-title').innerText(), track.title);
       await page.locator('#archive').setInputFiles(join(docs, 'downloads', track.id + '.zip'));
@@ -70,6 +70,19 @@ async function main() {
     const track = tracks.at(-1);
     const folder = join(temp, track.id, 'پوشه اثر');
     const identity = track.documents[0];
+    mkdirSync(join(folder, identity.path), { recursive: true });
+    writeFileSync(join(folder, identity.path, 'نمونه.txt'), 'نمونه ساختگی');
+    const extracted = join(temp, track.id);
+    await page.locator('#folder').setInputFiles(extracted);
+    await page.getByText('در بررسی اولیه ایرادی پیدا نشد. موارد زیر را مرور کنید.').waitFor();
+    assert.equal(await page.getByText('مسیر خارج از قالب', { exact: false }).count(), 0);
+    assert.ok(!(await page.locator('#choose-archive').isVisible()));
+
+    rmSync(folder, { recursive: true });
+    await page.locator('#folder').setInputFiles(extracted);
+    await page.getByText(/مستنداتی در زیرپوشه/).waitFor();
+    assert.ok(await page.locator('#choose-archive').isVisible());
+
     mkdirSync(join(folder, identity.path), { recursive: true });
     writeFileSync(join(folder, identity.path, 'نمونه.txt'), 'نمونه ساختگی');
     const chooser = page.waitForEvent('filechooser');

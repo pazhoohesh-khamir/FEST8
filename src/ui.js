@@ -19,6 +19,9 @@ const archive = $('archive');
 const result = $('result');
 const chooseFolder = $('choose-folder');
 const chooseArchive = $('choose-archive');
+const fallback = $('fallback');
+const projectFolder = 'پوشه اثر';
+const checkerNames = new Set(['بررسی مستندات پروژه.html', 'بررسی پرونده.html']);
 let files;
 
 function current() {
@@ -98,6 +101,22 @@ function media(file) {
   });
 }
 
+function projectFiles(picked) {
+  const entries = picked.map(file => {
+    const [root, ...parts] = file.webkitRelativePath.split('/');
+    return { file, root, path: parts.join('/').normalize('NFC') };
+  });
+  if (!entries.length || entries[0].root.normalize('NFC') === projectFolder) return entries;
+
+  const prefix = projectFolder + '/';
+  const nested = entries
+    .filter(entry => entry.path.startsWith(prefix))
+    .map(entry => ({ file: entry.file, path: entry.path.slice(prefix.length) }));
+  if (nested.length) return nested;
+  if (entries.some(entry => checkerNames.has(entry.path))) return null;
+  return entries;
+}
+
 async function review(input) {
   const picked = [...input.files];
   input.value = '';
@@ -112,9 +131,14 @@ async function review(input) {
       if (!picked.length) throw new Error('یک فایل ZIP انتخاب کنید.');
       files = await readZip(picked[0]);
     } else {
+      const entries = projectFiles(picked);
+      if (entries === null) {
+        fallback.open = true;
+        result.textContent = 'مستنداتی در زیرپوشه «پوشه اثر» پیدا نشد. خود «پوشه اثر» یا ZIP مستندات را انتخاب کنید.';
+        return;
+      }
       files = [];
-      for (const file of picked) {
-        const path = file.webkitRelativePath.split('/').slice(1).join('/');
+      for (const { file, path } of entries) {
         files.push({ path, size: file.size, hash: await hash(file),
           media: /\.mp4$/i.test(path) ? await media(file) : null });
       }

@@ -1,6 +1,7 @@
-FEST8 0.2.1
+FEST8 0.2.2
 PASS: JSON Schema and semantic validation for all nine coding tracks.
 PASS: 54 core scenarios and four ZIP/media tests.
 PASS: Exact contents of nine ZIPs (empty folders and one standalone HTML each), three pages and repeatable builds.
 PASS: Chromium read the logo and downloaded all nine packages from a project-style URL.
 PASS: All nine extracted checkers displayed missing-file issues without network requests. Folder chooser and narrow viewport also passed.
+PASS: Selecting the extracted package uses its nested project folder. ZIP fallback appears if project files are missing.

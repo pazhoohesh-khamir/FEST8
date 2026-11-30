@@ -4,3 +4,8 @@ node_modules/
 .env
 
 /tools/schema-editor.html
+/docs/index.html
+/docs/validator.html
+/docs/offline.html
+/docs/downloads/
+/reports/requirements-matrix.md
