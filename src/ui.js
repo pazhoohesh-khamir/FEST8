@@ -21,7 +21,7 @@ const chooseFolder = $('choose-folder');
 const chooseArchive = $('choose-archive');
 const fallback = $('fallback');
 const projectFolder = 'پوشه اثر';
-const checkerNames = new Set(['بررسی مستندات پروژه.html', 'بررسی پرونده.html']);
+const checkerNames = new Set(['بررسی مستندات پروژه.cmd', 'بررسی مستندات پروژه.html', 'بررسی پرونده.html']);
 let files;
 
 function current() {
@@ -162,3 +162,9 @@ folder.onchange = () => review(folder);
 archive.onchange = () => review(archive);
 $('team').onchange = $('conditions').onchange = renderResults;
 show();
+if (INITIAL_FILES !== null) {
+  files = INITIAL_FILES;
+  $('manual-input').hidden = true;
+  $('initial-report').hidden = false;
+  renderResults();
+}
