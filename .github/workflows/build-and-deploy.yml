@@ -33,9 +33,16 @@ jobs:
         with:
           path: docs
 
+  windows-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./tests/checker-windows.ps1
+        shell: powershell
+
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    needs: [build, windows-check]
     runs-on: ubuntu-latest
     concurrency:
       group: github-pages
