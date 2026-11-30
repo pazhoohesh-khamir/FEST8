@@ -1,5 +1,6 @@
 from pathlib import Path
 from html import escape
+from base64 import b64encode
 import json
 import zipfile
 
@@ -48,7 +49,8 @@ def homepage():
 <label for="track">گرایش مسابقه</label>
 <select id="track"><option value="">انتخاب کنید</option>{options}</select>
 <button id="download" type="button" disabled>دانلود بسته خام</button>
-<p>بسته را از حالت فشرده خارج کنید، فایل‌هایتان را در «پوشه اثر» بگذارید و «بررسی مستندات پروژه.html» را باز کنید.</p>
+<p>در ویندوز، بسته را استخراج کنید، مدارک را در «پوشه اثر» بگذارید و «بررسی مستندات پروژه.cmd» را اجرا کنید.</p>
+<p><a href="validator.html">بررسی در مرورگر برای دستگاه‌های دیگر</a></p>
 </section>'''
     script = '''const track = document.getElementById('track');
 const download = document.getElementById('download');
@@ -78,6 +80,7 @@ def application(tracks):
 {selector}
 <label id="team-label">تعداد اعضا <select id="team"></select></label>
 <div id="conditions" class="inputs"></div>
+<div id="manual-input">
 <div class="check-actions">
 <button id="choose-folder" type="button">انتخاب پوشه برای بررسی</button>
 <input id="folder" type="file" webkitdirectory multiple hidden>
@@ -87,10 +90,32 @@ def application(tracks):
 <details id="fallback"><summary>پوشه را پیدا نکردم</summary>
 <button id="choose-archive" class="secondary" type="button">انتخاب ZIP مستندات</button>
 </details>
+</div>
+<p id="initial-report" hidden>مستندات پوشه بررسی شدند. برای بررسی دوباره بعد از تغییر مدارک، فایل اجرایی را دوباره باز کنید.</p>
 <div id="result" role="status"></div>
 </section>'''
     scripts = '\n'.join((SRC / name).read_text() for name in ('core.js', 'zip.js', 'ui.js'))
-    return page('بررسی مستندات پروژه', body, 'const DATA = ' + javascript(compact) + ';\n' + scripts)
+    return page('بررسی مستندات پروژه', body, 'const DATA = ' + javascript(compact) + ';\nconst INITIAL_FILES = null;\n' + scripts)
+
+
+def windows_checker(track):
+    html = b64encode(application([track]).encode('utf-8')).decode('ascii')
+    source = (SRC / 'checker-windows.ps1').read_text()
+    source += f"\nStart-ProjectChecker $env:FEST8_CHECKER_PATH '{html}'\n"
+    payload = b64encode(source.encode('utf-8')).decode('ascii')
+    lines = [
+        '@echo off',
+        'setlocal DisableDelayedExpansion',
+        'set "FEST8_CHECKER_PATH=%~f0"',
+        'powershell.exe -NoLogo -NoProfile -STA -Command "try { '
+        '$payload = [IO.File]::ReadAllLines($env:FEST8_CHECKER_PATH)[-1]; '
+        '& ([scriptblock]::Create([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($payload)))) '
+        '} catch { Write-Error $_; exit 1 }"',
+        'if errorlevel 1 pause',
+        'exit /b %errorlevel%',
+        payload,
+    ]
+    return ('\r\n'.join(lines) + '\r\n').encode('ascii')
 
 
 def write_archive(track):
@@ -103,7 +128,7 @@ def write_archive(track):
                 info.external_attr = (0o40755 << 16) | 0x10
             bundle.writestr(info, contents)
 
-        add('بررسی مستندات پروژه.html', application([track]))
+        add('بررسی مستندات پروژه.cmd', windows_checker(track))
         add('پوشه اثر/', '')
         for item in track['documents']:
             add('پوشه اثر/' + item['path'] + '/', '')
