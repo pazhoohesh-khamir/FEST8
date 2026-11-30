@@ -29,9 +29,9 @@ for path in paths:
     with ZipFile(docs / 'downloads' / f"{schema['id']}.zip") as bundle:
         assert bundle.testzip() is None
         folders = ['پوشه اثر/'] + ['پوشه اثر/' + item['path'] + '/' for item in schema['documents']]
-        assert bundle.namelist() == ['بررسی پرونده.html', *folders]
+        assert bundle.namelist() == ['بررسی مستندات پروژه.html', *folders]
         assert all(bundle.getinfo(folder).is_dir() and bundle.getinfo(folder).file_size == 0 for folder in folders)
-        check = bundle.read('بررسی پرونده.html').decode()
+        check = bundle.read('بررسی مستندات پروژه.html').decode()
         assert schema['id'] in check and "connect-src 'none'" in check
         assert 'id="track"' not in check and 'schema-editor' not in check
 
