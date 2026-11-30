@@ -14,99 +14,48 @@ const conditionLabels = {
 };
 const numbers = new Intl.NumberFormat('fa-IR');
 const select = $('track');
-let report;
-let storageAvailable = true;
-
-function stored(id) {
-  try {
-    return JSON.parse(localStorage.getItem('fest8.progress.' + id) || '{}') || {};
-  } catch {
-    return {};
-  }
-}
-
-function persist(id, state) {
-  try {
-    localStorage.setItem('fest8.progress.' + id, JSON.stringify(state));
-  } catch {
-    storageAvailable = false;
-  }
-}
+const folder = $('folder');
+const archive = $('archive');
+const result = $('result');
+const chooseFolder = $('choose-folder');
+const chooseArchive = $('choose-archive');
+let files;
 
 function current() {
-  return DATA.find(track => track.id === select.value);
+  return select ? DATA.find(track => track.id === select.value) : DATA[0];
 }
 
-function filterContext() {
-  const context = { team: Number($('team').value), level: $('level').value };
+function renderResults() {
+  if (!files) return;
+  const track = current();
+  const context = { team: Number($('team').value) };
   for (const field of $('conditions').querySelectorAll('select')) {
     context[field.dataset.condition] = field.value === '' ? null : field.value === 'yes';
   }
-  return context;
-}
-
-function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = name;
-  anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function invalidate() {
-  report = null;
-  $('report').disabled = true;
-  $('result').replaceChildren();
-}
-
-function renderProgress(track, state) {
-  $('steps').replaceChildren();
-  const checklist = [
-    ['plan', 'مسئله و مسئولیت اعضا را مشخص کردم'],
-    ['build', 'فعالیت یا پروژه را انجام دادم و شواهد را ثبت کردم'],
-    ...track.documents
-      .filter(item => !item.condition || filterContext()[item.condition] === true)
-      .map(item => ['doc-' + item.id, item.title + (item.required ? '' : ' (برای امتیاز داوری)')]),
-    ['review', 'راه‌اندازی، مستندات و ارائه را بازبینی کردم'],
-  ];
-
-  const update = () => {
-    const done = checklist.filter(([key]) => state.checked[key] === true).length;
-    $('progress').max = checklist.length;
-    $('progress').value = done;
-    $('progress-text').textContent = numbers.format(done) + ' از ' + numbers.format(checklist.length) +
-      ' مورد انجام شده' + (storageAvailable ? '' : ' · ذخیره در مرورگر در دسترس نیست');
-  };
-
-  for (const [key, title] of checklist) {
-    const label = element('label', '', $('steps'));
-    const check = element('input', '', label);
-    check.type = 'checkbox';
-    check.checked = state.checked[key] === true;
-    label.append(' ' + title);
-    check.onchange = () => {
-      state.checked[key] = check.checked;
-      persist(track.id, state);
-      update();
-    };
+  const issues = validate(track, normalizePaths(files, track), context)
+    .filter(row => row.status === 'red' || row.status === 'yellow');
+  result.replaceChildren();
+  if (!issues.length) {
+    element('p', 'در بررسی اولیه ایرادی پیدا نشد.', result).className = 'green';
+    return;
   }
-  update();
+
+  const errors = issues.filter(row => row.status === 'red').length;
+  const summary = errors ? numbers.format(errors) + ' مورد نیاز به اصلاح دارد.' :
+    'در بررسی اولیه ایرادی پیدا نشد. موارد زیر را مرور کنید.';
+  element('p', summary, result);
+  const list = element('ul', '', result);
+  for (const { title, status, message } of issues) {
+    const label = status === 'red' ? 'اصلاح کنید' : 'بازبینی کنید';
+    element('li', label + ' · ' + title + ' — ' + message, list).className = status;
+  }
 }
 
 function show() {
   const track = current();
-  const state = stored(track.id);
-  state.checked ||= {};
-  const previous = state.context || {};
-  $('focus').textContent = track.focus;
   $('team').replaceChildren();
+  $('team-label').hidden = track.team.length === 1;
   for (const size of track.team) element('option', numbers.format(size), $('team')).value = size;
-  if (track.team.includes(previous.team)) $('team').value = previous.team;
-
-  $('level').replaceChildren();
-  for (const level of track.levels) element('option', level, $('level')).value = level;
-  if (track.levels.includes(previous.level)) $('level').value = previous.level;
 
   $('conditions').replaceChildren();
   for (const condition of new Set(track.documents.map(item => item.condition).filter(Boolean))) {
@@ -116,46 +65,10 @@ function show() {
     for (const [value, text] of [['', 'انتخاب کنید'], ['yes', 'بله'], ['no', 'خیر']]) {
       element('option', text, input).value = value;
     }
-    input.value = previous[condition] === true ? 'yes' : previous[condition] === false ? 'no' : '';
   }
-
-  $('details').replaceChildren();
-  for (const item of track.documents) {
-    const source = item.source;
-    const row = element('li', item.title + ' · صفحه ' + numbers.format(source.pdfPage) +
-      ' · بند ' + source.section + ' / ' + source.clause, $('details'));
-    element('small', item.path + (item.guide ? ' | ' + item.guide : ''), row);
-  }
-  $('rubric').replaceChildren();
-  for (const criterion of track.rubric.criteria) {
-    const row = element('tr', '', $('rubric'));
-    const title = element('th', criterion.title, row);
-    title.scope = 'row';
-    element('td', numbers.format(criterion.points), row);
-  }
-  $('rubric-source').textContent = 'نمون‌برگ ۲، صفحه ' + numbers.format(track.rubric.page) +
-    ' PDF اختصاصی. ردیف‌های مرتبط جمع شده‌اند. مجموع ۱۰۰ امتیاز.';
-  $('templates').replaceChildren();
-  for (const [title, content] of Object.entries(track.templates)) {
-    const card = element('details', '', $('templates'));
-    element('summary', title, card);
-    element('pre', content, card);
-    const save = element('button', 'دریافت الگو', card);
-    save.onclick = () => download(title + '.txt', content, 'text/plain;charset=utf-8');
-  }
-  if ($('ziplink')) $('ziplink').href = 'downloads/' + track.id + '.zip';
-
-  function updateContext() {
-    state.context = filterContext();
-    persist(track.id, state);
-    renderProgress(track, state);
-    invalidate();
-  }
-
-  $('team').onchange = $('level').onchange = $('conditions').onchange = updateContext;
-  $('folder').value = $('archive').value = '';
-  renderProgress(track, state);
-  invalidate();
+  files = undefined;
+  folder.value = archive.value = '';
+  result.replaceChildren();
 }
 
 async function hash(file) {
@@ -185,47 +98,43 @@ function media(file) {
   });
 }
 
-for (const track of DATA) element('option', track.title, select).value = track.id;
-select.onchange = show;
-$('folder').onchange = () => { $('archive').value = ''; invalidate(); };
-$('archive').onchange = () => { $('folder').value = ''; invalidate(); };
-$('run').onclick = async () => {
-  const track = current();
-  const context = filterContext();
-  const archive = $('archive').files[0];
-  invalidate();
-  const controls = [select, $('run'), $('folder'), $('archive'), $('team'), $('level'),
-    ...$('conditions').querySelectorAll('select')];
+async function review(input) {
+  const picked = [...input.files];
+  input.value = '';
+  files = undefined;
+  const controls = [select, chooseFolder, chooseArchive, $('team'),
+    ...$('conditions').querySelectorAll('select')].filter(Boolean);
   controls.forEach(control => { control.disabled = true; });
-  $('result').textContent = 'در حال بررسی پرونده…';
+  result.textContent = 'در حال بررسی پرونده…';
 
   try {
-    let files = [];
-    if (archive) files = await readZip(archive);
-    else {
-      for (const file of $('folder').files) {
+    if (input === archive) {
+      if (!picked.length) throw new Error('یک فایل ZIP انتخاب کنید.');
+      files = await readZip(picked[0]);
+    } else {
+      files = [];
+      for (const file of picked) {
         const path = file.webkitRelativePath.split('/').slice(1).join('/');
         files.push({ path, size: file.size, hash: await hash(file),
           media: /\.mp4$/i.test(path) ? await media(file) : null });
       }
-      if (!files.length) throw new Error('پوشه اثر یا فایل ZIP را انتخاب کنید.');
     }
-    const results = validate(track, normalizePaths(files, track), context);
-    report = { version: track.version, track: track.id, input: archive ? 'zip' : 'folder', results };
-    $('result').replaceChildren();
-    for (const { title, status, message } of results) {
-      const statusLabel = { green: 'بررسی شد', red: 'نیاز به اصلاح', yellow: 'بازبینی دستی', gray: 'اختیاری' };
-      element('p', title + ' · ' + statusLabel[status] + ' · ' + message, $('result')).className = status;
-    }
-    $('report').disabled = false;
+    renderResults();
   } catch (error) {
-    $('result').textContent = error.message;
+    files = undefined;
+    result.textContent = error.message;
   } finally {
     controls.forEach(control => { control.disabled = false; });
   }
-};
+}
 
-$('report').onclick = () => {
-  if (report) download('FEST8-report.json', JSON.stringify(report, null, 2), 'application/json');
-};
+if (select) {
+  for (const track of DATA) element('option', track.title, select).value = track.id;
+  select.onchange = show;
+}
+chooseFolder.onclick = () => folder.click();
+chooseArchive.onclick = () => archive.click();
+folder.onchange = () => review(folder);
+archive.onchange = () => review(archive);
+$('team').onchange = $('conditions').onchange = renderResults;
 show();

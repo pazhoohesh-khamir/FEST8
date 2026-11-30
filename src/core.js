@@ -37,7 +37,7 @@ function validate(schema, files, context) {
     const minimum = document.perMember && validTeam ? context.team :
       (document.minFiles ?? (document.required ? 1 : 0));
     const errors = new Set();
-    if (matches.length < minimum) errors.add('تعداد فایل ناکافی یا پوشه خالی است');
+    if (matches.length < minimum) errors.add('فایل لازم را در پوشه قرار دهید: ' + document.path);
     if (document.maxFiles != null && matches.length > document.maxFiles) errors.add('تعداد فایل بیش از حد مجاز است');
     if (document.maxTotalBytes != null && matches.reduce((n, file) => n + file.size, 0) > document.maxTotalBytes) {
       errors.add('حجم مجموع فایل‌ها بیش از حد مجاز است');

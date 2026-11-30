@@ -5,21 +5,25 @@ const { once } = require('node:events');
 const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { tmpdir } = require('node:os');
+const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 
 const tracks = readdirSync('schemas/coding').sort().map(name =>
   JSON.parse(readFileSync(join('schemas', 'coding', name), 'utf8')));
 const docs = join(process.cwd(), 'docs');
+const decompress = 'from zipfile import ZipFile; import sys; ZipFile(sys.argv[1]).extractall(sys.argv[2])';
 
 async function main() {
   const temp = mkdtempSync(join(tmpdir(), 'fest8-browser-'));
   const server = createServer((request, response) => {
     const name = request.url.replace(/^\/FEST8\//, '');
-    if (!/^(?:index\.html|downloads\/[\w-]+\.zip|schema-editor\.html)$/.test(name)) {
+    if (!/^(?:index\.html|logo\.png|downloads\/[\w-]+\.zip)$/.test(name)) {
       response.writeHead(404).end();
       return;
     }
-    response.setHeader('Content-Type', name.endsWith('.zip') ? 'application/zip' : 'text/html; charset=utf-8');
+    const type = name.endsWith('.zip') ? 'application/zip' :
+      name.endsWith('.png') ? 'image/png' : 'text/html; charset=utf-8';
+    response.setHeader('Content-Type', type);
     createReadStream(join(docs, name)).pipe(response);
   }).listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -31,72 +35,51 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     const base = 'http://127.0.0.1:' + server.address().port + '/FEST8/';
     await page.goto(base + 'index.html');
-    assert.equal(await page.locator('#track option').count(), 9);
+    assert.ok(await page.locator('header img').evaluate(image => image.complete && image.naturalWidth > 0));
+    assert.match(await page.locator('header').innerText(), /قطب کدنویسی و هوش مصنوعی استان هرمزگان - پژوهش سرای دانش آموزی خمیر/);
+    assert.ok(await page.locator('#download').isDisabled());
+    assert.equal(await page.locator('#track option:not([value=""])').count(), 9);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     for (const track of tracks) {
       await page.selectOption('#track', track.id);
-      assert.equal(await page.locator('#templates details').count(), 4);
-      assert.equal(await page.locator('#rubric tr').count(), track.rubric.criteria.length);
-      assert.equal(await page.locator('#details li').count(), track.documents.length);
       const pending = page.waitForEvent('download');
-      await page.click('#ziplink');
+      await page.click('#download');
       const download = await pending;
       assert.equal(download.suggestedFilename(), track.id + '.zip');
       assert.equal(await download.failure(), null);
+      execFileSync('python', ['-c', decompress, await download.path(), join(temp, track.id)]);
     }
-
-    await page.selectOption('#track', '04-desktop');
-    await page.locator('#steps input').first().check();
-    await page.selectOption('[data-condition=ai]', 'yes');
-    await page.reload();
-    await page.selectOption('#track', '04-desktop');
-    assert.ok(await page.locator('#steps input').first().isChecked());
-    assert.equal(await page.locator('[data-condition=ai]').inputValue(), 'yes');
-
-    await page.selectOption('#track', '09-cyber-defense');
-    const identity = tracks.at(-1).documents[0];
-    const folder = join(temp, 'پوشه اثر');
-    mkdirSync(join(folder, identity.path), { recursive: true });
-    writeFileSync(join(folder, identity.path, 'نمونه.txt'), 'نمونه ساختگی');
-    await page.locator('#folder').setInputFiles(folder);
-    await page.click('#run');
-    await page.locator('#result .yellow').waitFor();
-    assert.equal(await page.locator('#result .red').count(), 0);
-    const pendingReport = page.waitForEvent('download');
-    await page.click('#report');
-    const report = await pendingReport;
-    const result = JSON.parse(readFileSync(await report.path(), 'utf8'));
-    assert.equal(result.track, '09-cyber-defense');
-    assert.equal(result.input, 'folder');
-    assert.ok(!JSON.stringify(result).includes('نمونه.txt'));
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-
-    await page.goto(base + 'schema-editor.html');
-    assert.ok(await page.locator('#save').isEnabled());
-    const schemaText = await page.locator('#json').inputValue();
-    const invalid = JSON.parse(schemaText);
-    invalid.rubric.criteria[0].points += 1;
-    await page.fill('#json', JSON.stringify(invalid));
-    assert.ok(await page.locator('#save').isDisabled());
-    await page.fill('#json', schemaText);
-    assert.ok(await page.locator('#save').isEnabled());
 
     await page.context().setOffline(true);
     const offlineRequests = [];
     page.on('request', request => {
       if (/^https?:/.test(request.url())) offlineRequests.push(request.url());
     });
-    await page.goto(pathToFileURL(join(docs, 'offline.html')).href);
+
     for (const track of tracks) {
-      await page.selectOption('#track', track.id);
+      const extracted = join(temp, track.id);
+      await page.goto(pathToFileURL(join(extracted, 'بررسی پرونده.html')).href);
+      assert.equal(await page.locator('#track').count(), 0);
+      assert.equal(await page.locator('.track-title').innerText(), track.title);
       await page.locator('#archive').setInputFiles(join(docs, 'downloads', track.id + '.zip'));
-      await page.click('#run');
       await page.locator('#result .red').first().waitFor();
-      assert.ok(await page.locator('#report').isEnabled());
-      assert.match(await page.locator('#result').innerText(), /تعداد فایل ناکافی/);
+      assert.match(await page.locator('#result').innerText(), /فایل لازم را در پوشه قرار دهید/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     }
+
+    const track = tracks.at(-1);
+    const folder = join(temp, track.id, 'پوشه اثر');
+    const identity = track.documents[0];
+    mkdirSync(join(folder, identity.path), { recursive: true });
+    writeFileSync(join(folder, identity.path, 'نمونه.txt'), 'نمونه ساختگی');
+    const chooser = page.waitForEvent('filechooser');
+    await page.click('#choose-folder');
+    await (await chooser).setFiles(folder);
+    await page.getByText('در بررسی اولیه ایرادی پیدا نشد. موارد زیر را مرور کنید.').waitFor();
+    assert.equal(await page.locator('#result .red').count(), 0);
     assert.deepEqual(offlineRequests, []);
     assert.deepEqual(errors, []);
-    console.log('Chromium passed for 9 tracks over HTTP and offline, including progress, editor, ZIP, folder and report');
+    console.log('Chromium passed: logo, 9 public downloads, 9 single-file offline checks, mobile and folder picker');
   } finally {
     await browser?.close();
     server.close();

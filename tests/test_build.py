@@ -28,17 +28,20 @@ for path in paths:
     schema = json.loads(path.read_text())
     with ZipFile(docs / 'downloads' / f"{schema['id']}.zip") as bundle:
         assert bundle.testzip() is None
-        assert json.loads(bundle.read('schema.json')) == schema
-        assert all('پوشه اثر/' + item['path'] + '/' in bundle.namelist() for item in schema['documents'])
-        assert len([item for item in bundle.namelist() if item.startswith('الگوهای مستندسازی/')]) == 4
-        check = bundle.read('خودارزیابی مستندات.html').decode()
-        assert schema['id'] in check and 'connect-src \'none\'' in check
+        folders = ['پوشه اثر/'] + ['پوشه اثر/' + item['path'] + '/' for item in schema['documents']]
+        assert bundle.namelist() == ['بررسی پرونده.html', *folders]
+        assert all(bundle.getinfo(folder).is_dir() and bundle.getinfo(folder).file_size == 0 for folder in folders)
+        check = bundle.read('بررسی پرونده.html').decode()
+        assert schema['id'] in check and "connect-src 'none'" in check
+        assert 'id="track"' not in check and 'schema-editor' not in check
 
-for name in ['index.html', 'validator.html', 'offline.html', 'schema-editor.html']:
+assert (docs / 'logo.png').is_file()
+assert not (docs / 'schema-editor.html').exists()
+for name in ['index.html', 'validator.html', 'offline.html']:
     assert all((docs / href).is_file() for href in Links(docs / name).links)
 
 files = [path for path in docs.rglob('*') if path.is_file()]
 snapshot = {path: hashlib.sha256(path.read_bytes()).digest() for path in files}
 subprocess.run([sys.executable, str(root / 'tools/build_site.py')], check=True)
 assert all(hashlib.sha256(path.read_bytes()).digest() == digest for path, digest in snapshot.items())
-print('9 ZIP packages, 4 pages, and repeatable builds verified')
+print('9 ZIP packages, 3 pages, and repeatable builds verified')

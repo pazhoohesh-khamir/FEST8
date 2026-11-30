@@ -1,6 +1,6 @@
-FEST8 0.2.0 · 2026-11-30
-PASS: JSON Schema and semantic validation for all nine Coding tracks.
-PASS: 54 core scenarios across nine tracks and four additional ZIP/media tests.
-PASS: Nine ZIP integrity and contents checks, four page links, repeatable builds.
-PASS: Chromium across nine tracks using a project-relative HTTP URL and a network-off file URL.
-PASS: Folder/ZIP self-assessment, report download, progress restoration, schema editor validation and narrow viewport.
+FEST8 0.2.1
+PASS: JSON Schema and semantic validation for all nine coding tracks.
+PASS: 54 core scenarios and four ZIP/media tests.
+PASS: Exact contents of nine ZIPs (empty folders and one standalone HTML each), three pages and repeatable builds.
+PASS: Chromium read the logo and downloaded all nine packages from a project-style URL.
+PASS: All nine extracted checkers displayed missing-file issues without network requests. Folder chooser and narrow viewport also passed.

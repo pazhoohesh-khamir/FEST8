@@ -82,3 +82,20 @@ footer { padding: 4px 20px 24px; text-align: center; color: var(--muted); }
 @media(max-width: 600px) {
   .header-inner, main { padding-inline: 12px; }
 }
+
+[hidden] { display: none !important; }
+.header-inner { display: flex; align-items: center; gap: 16px; }
+.header-inner img {
+  flex: none;
+  width: clamp(60px, 14vw, 86px);
+  height: auto;
+  background: white;
+  border-radius: 12px;
+}
+.organizer { font-size: .93rem; }
+.download-panel select { width: 100%; margin-bottom: 16px; }
+.download-panel p, .hint { color: var(--muted); margin-bottom: 0; }
+.track-title { margin-top: 0; font-weight: 700; }
+.check-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+button.secondary { background: var(--paper); color: var(--teal); border-color: var(--teal); }
+#result ul { list-style: none; padding: 0; }
