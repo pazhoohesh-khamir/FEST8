@@ -48,7 +48,7 @@ def homepage():
 <label for="track">گرایش مسابقه</label>
 <select id="track"><option value="">انتخاب کنید</option>{options}</select>
 <button id="download" type="button" disabled>دانلود بسته خام</button>
-<p>بسته را از حالت فشرده خارج کنید، فایل‌هایتان را در «پوشه اثر» بگذارید و «بررسی پرونده.html» را باز کنید.</p>
+<p>بسته را از حالت فشرده خارج کنید، فایل‌هایتان را در «پوشه اثر» بگذارید و «بررسی مستندات پروژه.html» را باز کنید.</p>
 </section>'''
     script = '''const track = document.getElementById('track');
 const download = document.getElementById('download');
@@ -79,16 +79,18 @@ def application(tracks):
 <label id="team-label">تعداد اعضا <select id="team"></select></label>
 <div id="conditions" class="inputs"></div>
 <div class="check-actions">
-<button id="choose-folder" type="button">انتخاب پوشه اثر</button>
-<button id="choose-archive" class="secondary" type="button">انتخاب ZIP اثر</button>
+<button id="choose-folder" type="button">انتخاب پوشه برای بررسی</button>
 <input id="folder" type="file" webkitdirectory multiple hidden>
 <input id="archive" type="file" accept=".zip,application/zip" hidden>
 </div>
-<p class="hint">با انتخاب پوشه یا ZIP، ایرادهای پرونده همین‌جا نمایش داده می‌شوند.</p>
+<p class="hint">«پوشه اثر» کنار همین فایل را انتخاب کنید.</p>
+<details id="fallback"><summary>پوشه را پیدا نکردم</summary>
+<button id="choose-archive" class="secondary" type="button">انتخاب ZIP مستندات</button>
+</details>
 <div id="result" role="status"></div>
 </section>'''
     scripts = '\n'.join((SRC / name).read_text() for name in ('core.js', 'zip.js', 'ui.js'))
-    return page('بررسی پرونده', body, 'const DATA = ' + javascript(compact) + ';\n' + scripts)
+    return page('بررسی مستندات پروژه', body, 'const DATA = ' + javascript(compact) + ';\n' + scripts)
 
 
 def write_archive(track):
@@ -101,7 +103,7 @@ def write_archive(track):
                 info.external_attr = (0o40755 << 16) | 0x10
             bundle.writestr(info, contents)
 
-        add('بررسی پرونده.html', application([track]))
+        add('بررسی مستندات پروژه.html', application([track]))
         add('پوشه اثر/', '')
         for item in track['documents']:
             add('پوشه اثر/' + item['path'] + '/', '')
