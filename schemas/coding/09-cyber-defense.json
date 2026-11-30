@@ -1,0 +1,96 @@
+{
+  "id": "09-cyber-defense",
+  "discipline": "coding",
+  "title": "دفاع سایبری",
+  "english": "cyber-defense",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    1,
+    2
+  ],
+  "levels": [
+    "دوره اول متوسطه",
+    "دوره دوم متوسطه نظری و فنی‌وحرفه‌ای / کاردانش"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "challenge",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 39,
+        "appendix": 9,
+        "clause": "1",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. نمون‌برگ چاپ‌شده و تکمیل‌شده و توضیحات ۱ و ۲ درباره میزان آشنایی و دوره‌های امنیت فضای مجازی را آماده کنید."
+    },
+    {
+      "id": "membership",
+      "title": "گواهی عضویت در انجمن علمی مدرسه برای داوری",
+      "path": "90 - گواهی عضویت در انجمن",
+      "required": false,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 40,
+        "appendix": 9,
+        "section": "داوری",
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "برای ردیف امتیاز عضویت، گواهی دارای آدرس انجمن و مهر مدرسه را آماده کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 9,
+    "section": "پ",
+    "clause": "جدول ردیف 9",
+    "status": "extracted"
+  },
+  "focus": "ضوابط شرکت، دفترچه رویداد و زمان‌بندی رسمی را مرور کنید. شناسنامه اثر و مدرک عضویت انجمن مدرسه را آماده کنید.",
+  "rubric": {
+    "page": 40,
+    "criteria": [
+      {
+        "title": "گواهی عضویت انجمن مدرسه",
+        "points": 3
+      },
+      {
+        "title": "امتیاز پاسخ‌ها در سامانه مسابقه",
+        "points": 75
+      },
+      {
+        "title": "سرعت پاسخ",
+        "points": 1
+      },
+      {
+        "title": "مستندسازی و تشریح راه‌حل در داوری",
+        "points": 14
+      },
+      {
+        "title": "دفاع و راستی‌آزمایی",
+        "points": 7
+      }
+    ]
+  }
+}

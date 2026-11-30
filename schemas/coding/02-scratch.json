@@ -1,0 +1,209 @@
+{
+  "id": "02-scratch",
+  "discipline": "coding",
+  "title": "بازی‌سازی با اسکرچ",
+  "english": "scratch",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    1,
+    2,
+    3
+  ],
+  "levels": [
+    "دوره دوم ابتدایی",
+    "دوره اول متوسطه"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "submission",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 12,
+        "appendix": 2,
+        "clause": "1",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. نوآوری را در توضیحات ۱ و نحوه طراحی و پیام بازی را در توضیحات ۲ بیاورید."
+    },
+    {
+      "id": "source",
+      "title": "فایل اصلی اسکرچ",
+      "path": "02 - فایل اصلی اسکرچ",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 12,
+        "appendix": 2,
+        "clause": "2",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "sb3"
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "عناصر طراحی یا ویرایش شده",
+      "path": "03 - عناصر طراحی یا ویرایش شده",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 13,
+        "appendix": 2,
+        "clause": "3",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true
+    },
+    {
+      "id": "video",
+      "title": "فیلم معرفی",
+      "path": "04 - فیلم معرفی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 12,
+        "appendix": 2,
+        "clause": "6",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "video": {
+        "minSeconds": 600,
+        "maxSeconds": 900,
+        "width": 1280,
+        "height": 720,
+        "codec": "H.264",
+        "fps": 25
+      },
+      "minBytes": 60000000,
+      "maxBytes": 90000000,
+      "extensions": [
+        "mp4"
+      ],
+      "guide": "معرفی اعضا، راه‌اندازی، اجرای اثر و توضیح بخش‌های مهم کد. MP4، H.264، ۲۵ فریم، ۱۲۸۰×۷۲۰، ۱۰ تا ۱۵ دقیقه و ۶۰ تا ۹۰ مگابایت."
+    },
+    {
+      "id": "scenario",
+      "title": "سناریوی بازی",
+      "path": "05 - سناریوی بازی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 13,
+        "appendix": 2,
+        "clause": "5",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "pdf"
+      ],
+      "guide": "شخصیت‌ها، هدف بازیکن، مأموریت‌ها، مسیر پیشرفت و پایان را در PDF توضیح دهید."
+    },
+    {
+      "id": "ai-report",
+      "title": "گزارش استفاده از هوش مصنوعی",
+      "path": "06 - گزارش استفاده از هوش مصنوعی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 12,
+        "appendix": 2,
+        "clause": "5",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "condition": "ai",
+      "guide": "نام ابزار، کاربرد آن، بخش‌های متأثر و سهم و بازبینی اعضای تیم را مشخص کنید."
+    },
+    {
+      "id": "membership",
+      "title": "گواهی عضویت در انجمن علمی مدرسه برای داوری",
+      "path": "90 - گواهی عضویت در انجمن",
+      "required": false,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 14,
+        "appendix": 2,
+        "section": "داوری",
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "برای ردیف امتیاز عضویت، گواهی دارای آدرس انجمن و مهر مدرسه را آماده کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 2,
+    "section": "پ",
+    "clause": "جدول ردیف 2",
+    "status": "extracted"
+  },
+  "focus": "سناریو و دست‌کم سه مرحله بازی را طراحی کنید. فایل SB3، دارایی‌های ساخته‌شده و فیلم اجرای همه مراحل را آماده کنید.",
+  "rubric": {
+    "page": 14,
+    "criteria": [
+      {
+        "title": "مستندات، فیلم، گواهی عضویت و داستان",
+        "points": 14
+      },
+      {
+        "title": "ایده، کاربرد و خلاقیت",
+        "points": 11
+      },
+      {
+        "title": "طراحی بصری، بومی‌سازی، کاربرپسندی و صدا",
+        "points": 26
+      },
+      {
+        "title": "کدنویسی، استفاده از داده و اجرای صحیح",
+        "points": 15
+      },
+      {
+        "title": "مراحل، امتیاز، ارزش آموزشی، سبک و راهنما",
+        "points": 19
+      },
+      {
+        "title": "مصاحبه و راستی‌آزمایی",
+        "points": 15
+      }
+    ]
+  }
+}

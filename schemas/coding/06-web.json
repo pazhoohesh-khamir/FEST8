@@ -1,0 +1,204 @@
+{
+  "id": "06-web",
+  "discipline": "coding",
+  "title": "توسعه وب",
+  "english": "web",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    1,
+    2,
+    3
+  ],
+  "levels": [
+    "دوره اول متوسطه",
+    "دوره دوم متوسطه نظری و فنی‌وحرفه‌ای / کاردانش"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "submission",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "1",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. در توضیحات ۱ روش طراحی را خلاصه کنید."
+    },
+    {
+      "id": "source",
+      "title": "سورس و منابع نرم‌افزاری",
+      "path": "02 - سورس و منابع نرم‌افزاری",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "2",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true
+    },
+    {
+      "id": "database",
+      "title": "بانک اطلاعاتی و اسکریپت داده اولیه",
+      "path": "03 - بانک اطلاعاتی و اسکریپت داده اولیه",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "3",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "guide": "فایل پایگاه داده و اسکریپت ایجاد داده اولیه را ضمیمه کنید."
+    },
+    {
+      "id": "install",
+      "title": "راهنمای نصب تصویری",
+      "path": "04 - راهنمای نصب تصویری",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "6",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "guide": "پیش‌نیازها، مراحل راه‌اندازی و شیوه اجرا را با جزئیات و در صورت الزام با تصاویر ثبت کنید."
+    },
+    {
+      "id": "video",
+      "title": "فیلم معرفی",
+      "path": "05 - فیلم معرفی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "7",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "video": {
+        "minSeconds": 600,
+        "maxSeconds": 900,
+        "width": 1280,
+        "height": 720,
+        "codec": "H.264",
+        "fps": 25
+      },
+      "minBytes": 60000000,
+      "maxBytes": 90000000,
+      "extensions": [
+        "mp4"
+      ],
+      "guide": "معرفی اعضا، راه‌اندازی، اجرای اثر و توضیح بخش‌های مهم کد. MP4، H.264، ۲۵ فریم، ۱۲۸۰×۷۲۰، ۱۰ تا ۱۵ دقیقه و ۶۰ تا ۹۰ مگابایت."
+    },
+    {
+      "id": "ai-report",
+      "title": "گزارش استفاده از هوش مصنوعی",
+      "path": "06 - گزارش استفاده از هوش مصنوعی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 27,
+        "appendix": 6,
+        "clause": "5",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "condition": "ai",
+      "guide": "نام ابزار، کاربرد آن، بخش‌های متأثر و سهم و بازبینی اعضای تیم را مشخص کنید."
+    },
+    {
+      "id": "membership",
+      "title": "گواهی عضویت در انجمن علمی مدرسه برای داوری",
+      "path": "90 - گواهی عضویت در انجمن",
+      "required": false,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 29,
+        "appendix": 6,
+        "section": "داوری",
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "برای ردیف امتیاز عضویت، گواهی دارای آدرس انجمن و مهر مدرسه را آماده کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 6,
+    "section": "پ",
+    "clause": "جدول ردیف 6",
+    "status": "extracted"
+  },
+  "focus": "وب‌سایت را در عرض‌های مختلف آزمایش کنید. راهنمای نصب، پایگاه داده و اسکریپت داده اولیه را آماده کنید.",
+  "rubric": {
+    "page": 29,
+    "criteria": [
+      {
+        "title": "مستندات، فیلم و گواهی عضویت",
+        "points": 9
+      },
+      {
+        "title": "ایده، کاربرد، نوآوری و طرح توسعه",
+        "points": 16
+      },
+      {
+        "title": "رنگ، چیدمان، فونت، واکنش‌گرایی و ناوبری",
+        "points": 25
+      },
+      {
+        "title": "ورودی، خوانایی، توضیحات و مدیریت خطا",
+        "points": 25
+      },
+      {
+        "title": "طراحی و استفاده از بانک اطلاعاتی",
+        "points": 10
+      },
+      {
+        "title": "مصاحبه و راستی‌آزمایی",
+        "points": 15
+      }
+    ]
+  }
+}

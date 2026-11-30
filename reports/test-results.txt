@@ -1,0 +1,6 @@
+FEST8 0.2.0 · 2026-11-30
+PASS: JSON Schema and semantic validation for all nine Coding tracks.
+PASS: 54 core scenarios across nine tracks and four additional ZIP/media tests.
+PASS: Nine ZIP integrity and contents checks, four page links, repeatable builds.
+PASS: Chromium across nine tracks using a project-relative HTTP URL and a network-off file URL.
+PASS: Folder/ZIP self-assessment, report download, progress restoration, schema editor validation and narrow viewport.

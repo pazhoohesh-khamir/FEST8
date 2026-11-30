@@ -1,0 +1,66 @@
+{
+  "edition": 8,
+  "year": "1405-1406",
+  "disciplines": [
+    {
+      "id": "coding",
+      "title": "کدنویسی و هوش مصنوعی",
+      "status": "pilot"
+    },
+    {
+      "id": "future-0",
+      "title": "ادبیات و علوم انسانی",
+      "status": "inactive"
+    },
+    {
+      "id": "future-1",
+      "title": "انرژی‌های نوین",
+      "status": "inactive"
+    },
+    {
+      "id": "future-2",
+      "title": "آزمایشگاه علوم تجربی",
+      "status": "inactive"
+    },
+    {
+      "id": "future-3",
+      "title": "رباتیک و سامانه‌های هوشمند",
+      "status": "inactive"
+    },
+    {
+      "id": "future-4",
+      "title": "زیست‌فناوری",
+      "status": "inactive"
+    },
+    {
+      "id": "future-5",
+      "title": "سلول‌های بنیادی و پزشکی بازساختی",
+      "status": "inactive"
+    },
+    {
+      "id": "future-6",
+      "title": "علوم و فنون هسته‌ای و فوتونیک",
+      "status": "inactive"
+    },
+    {
+      "id": "future-7",
+      "title": "گیاهان دارویی، امنیت غذایی و کشاورزی پایدار",
+      "status": "inactive"
+    },
+    {
+      "id": "future-8",
+      "title": "نانوفناوری",
+      "status": "inactive"
+    },
+    {
+      "id": "future-9",
+      "title": "نجوم و فناوری‌های فضایی",
+      "status": "inactive"
+    },
+    {
+      "id": "future-10",
+      "title": "هوافضا، دریا و حمل‌ونقل پیشرفته",
+      "status": "inactive"
+    }
+  ]
+}

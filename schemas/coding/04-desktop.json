@@ -1,0 +1,231 @@
+{
+  "id": "04-desktop",
+  "discipline": "coding",
+  "title": "توسعه نرم‌افزار دسکتاپ",
+  "english": "desktop",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    1,
+    2,
+    3
+  ],
+  "levels": [
+    "دوره اول متوسطه",
+    "دوره دوم متوسطه نظری و فنی‌وحرفه‌ای / کاردانش"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "submission",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "1",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. در توضیحات ۱ روش طراحی را خلاصه کنید."
+    },
+    {
+      "id": "source",
+      "title": "منبع برنامه و منابع نرم‌افزاری",
+      "path": "02 - منبع برنامه و منابع نرم‌افزاری",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "2",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true
+    },
+    {
+      "id": "video",
+      "title": "فیلم معرفی",
+      "path": "03 - فیلم معرفی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "6",
+        "section": 2,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "video": {
+        "minSeconds": 600,
+        "maxSeconds": 900,
+        "width": 1280,
+        "height": 720,
+        "codec": "H.264",
+        "fps": 25
+      },
+      "minBytes": 60000000,
+      "maxBytes": 90000000,
+      "extensions": [
+        "mp4"
+      ],
+      "guide": "معرفی اعضا، راه‌اندازی، اجرای اثر و توضیح بخش‌های مهم کد. MP4، H.264، ۲۵ فریم، ۱۲۸۰×۷۲۰، ۱۰ تا ۱۵ دقیقه و ۶۰ تا ۹۰ مگابایت."
+    },
+    {
+      "id": "report-word",
+      "title": "نیازسنجی و گزارش علمی Word",
+      "path": "04 - نیازسنجی و گزارش علمی Word",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "4",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "doc",
+        "docx"
+      ]
+    },
+    {
+      "id": "report-pdf",
+      "title": "نیازسنجی و گزارش علمی PDF",
+      "path": "05 - نیازسنجی و گزارش علمی PDF",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "4",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "pdf"
+      ]
+    },
+    {
+      "id": "library",
+      "title": "کتابخانه خاص و راهنمای نصب",
+      "path": "06 - کتابخانه خاص و راهنمای نصب",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "2",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "condition": "library"
+    },
+    {
+      "id": "ai-report",
+      "title": "گزارش استفاده از هوش مصنوعی",
+      "path": "07 - گزارش استفاده از هوش مصنوعی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 19,
+        "appendix": 4,
+        "clause": "3",
+        "section": 2,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "condition": "ai",
+      "guide": "نام ابزار، کاربرد آن، بخش‌های متأثر و سهم و بازبینی اعضای تیم را مشخص کنید."
+    },
+    {
+      "id": "membership",
+      "title": "گواهی عضویت در انجمن علمی مدرسه برای داوری",
+      "path": "90 - گواهی عضویت در انجمن",
+      "required": false,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 21,
+        "appendix": 4,
+        "section": "داوری",
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "برای ردیف امتیاز عضویت، گواهی دارای آدرس انجمن و مهر مدرسه را آماده کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 4,
+    "section": "پ",
+    "clause": "جدول ردیف 4",
+    "status": "extracted"
+  },
+  "focus": "نیاز واقعی را مستند کنید. برنامه را در محیط هدف نصب و با داده‌های معتبر و نامعتبر آزمایش کنید.",
+  "rubric": {
+    "page": 21,
+    "criteria": [
+      {
+        "title": "مستندات، فیلم، گواهی عضویت و نیازسنجی",
+        "points": 15
+      },
+      {
+        "title": "ایده، کاربرد و خلاقیت",
+        "points": 12
+      },
+      {
+        "title": "رابط کاربری و شخصی‌سازی",
+        "points": 13
+      },
+      {
+        "title": "تعامل، اعتبارسنجی ورودی و راهنما",
+        "points": 15
+      },
+      {
+        "title": "خوانایی، توضیحات، مدیریت خطا و امنیت",
+        "points": 21
+      },
+      {
+        "title": "خروجی نصب و ذخیره‌سازی داده",
+        "points": 9
+      },
+      {
+        "title": "مصاحبه و راستی‌آزمایی",
+        "points": 15
+      }
+    ]
+  }
+}

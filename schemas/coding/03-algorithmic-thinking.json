@@ -1,0 +1,172 @@
+{
+  "id": "03-algorithmic-thinking",
+  "discipline": "coding",
+  "title": "چالش تفکر الگوریتمی",
+  "english": "algorithmic-thinking",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    2
+  ],
+  "levels": [
+    "دوره اول متوسطه",
+    "دوره دوم متوسطه نظری و فنی‌وحرفه‌ای / کاردانش"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "challenge",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 16,
+        "appendix": 3,
+        "clause": "1",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. سابقه آشنایی و دوره‌های برنامه‌نویسی اعضا را در توضیحات ۱ و ۲ درج کنید."
+    },
+    {
+      "id": "source",
+      "title": "منبع برنامه‌ها و منابع نرم‌افزاری",
+      "path": "02 - منبع برنامه‌ها و منابع نرم‌افزاری",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 16,
+        "appendix": 3,
+        "clause": "2",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true
+    },
+    {
+      "id": "exe",
+      "title": "فایل اجرایی برنامه‌ها",
+      "path": "03 - فایل اجرایی برنامه‌ها",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 16,
+        "appendix": 3,
+        "clause": "3",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "exe"
+      ]
+    },
+    {
+      "id": "solution",
+      "title": "مستندات روش حل",
+      "path": "04 - مستندات روش حل و خروجی",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 16,
+        "appendix": 3,
+        "clause": "3",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "guide": "روش حل و فلوچارت یا توضیحات را برای بازبینی آماده کنید."
+    },
+    {
+      "id": "output",
+      "title": "فایل خروجی برنامه‌ها",
+      "path": "05 - فایل خروجی برنامه‌ها",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 16,
+        "appendix": 3,
+        "clause": "3",
+        "section": 3,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "guide": "خروجی برنامه‌های نوشته‌شده را به صورت فایل جدا قرار دهید."
+    },
+    {
+      "id": "membership",
+      "title": "گواهی عضویت در انجمن علمی مدرسه برای داوری",
+      "path": "90 - گواهی عضویت در انجمن",
+      "required": false,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 17,
+        "appendix": 3,
+        "section": "داوری",
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "برای ردیف امتیاز عضویت، گواهی دارای آدرس انجمن و مهر مدرسه را آماده کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 3,
+    "section": "پ",
+    "clause": "جدول ردیف 3",
+    "status": "extracted"
+  },
+  "focus": "پیش از رقابت روی ورودی، خروجی، فلوچارت و توضیح کد تمرین کنید. تیم منتخب مستندات مرحله منطقه‌ای را پس از مسابقه در سامانه رسمی بارگذاری می‌کند.",
+  "rubric": {
+    "page": 17,
+    "criteria": [
+      {
+        "title": "گواهی عضویت انجمن مدرسه",
+        "points": 4
+      },
+      {
+        "title": "درستی خروجی و فایل اجرایی در سه گام",
+        "points": 24
+      },
+      {
+        "title": "سرعت پاسخ در سه گام",
+        "points": 15
+      },
+      {
+        "title": "تشریح راه‌حل در سه گام",
+        "points": 12
+      },
+      {
+        "title": "خوانایی، توضیحات و مدیریت خطای کد در سه گام",
+        "points": 24
+      },
+      {
+        "title": "دفاع و راستی‌آزمایی در سه گام",
+        "points": 21
+      }
+    ]
+  }
+}

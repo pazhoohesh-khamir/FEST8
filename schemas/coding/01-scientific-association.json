@@ -1,0 +1,224 @@
+{
+  "id": "01-scientific-association",
+  "discipline": "coding",
+  "title": "انجمن علمی‌پژوهشی کدنویسی و هوش مصنوعی",
+  "english": "scientific-association",
+  "edition": 8,
+  "year": "1405-1406",
+  "version": "0.2.0",
+  "status": "draft",
+  "team": [
+    3
+  ],
+  "levels": [
+    "دوره اول متوسطه"
+  ],
+  "stages": [
+    "regional",
+    "provincial",
+    "national"
+  ],
+  "competitionType": "submission",
+  "documents": [
+    {
+      "id": "identity",
+      "title": "نمون برگ ۱ شناسنامه اثر",
+      "path": "01 - نمون برگ ۱ شناسنامه اثر",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "1",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "formPage": 6,
+      "guide": "نمون‌برگ ۱ در صفحه ۶ PDF اختصاصی است. لینک کانال انجمن را در توضیحات ۱ درج کنید."
+    },
+    {
+      "id": "channel-word",
+      "title": "آدرس و لینک عضویت کانال Word",
+      "path": "02 - آدرس و لینک عضویت کانال Word",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "2",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "doc",
+        "docx"
+      ]
+    },
+    {
+      "id": "channel-pdf",
+      "title": "آدرس و لینک عضویت کانال PDF",
+      "path": "03 - آدرس و لینک عضویت کانال PDF",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "2",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "pdf"
+      ]
+    },
+    {
+      "id": "tags-word",
+      "title": "راهنمای تگ‌ها Word",
+      "path": "04 - راهنمای تگ‌ها Word",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "3",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "doc",
+        "docx"
+      ]
+    },
+    {
+      "id": "tags-pdf",
+      "title": "راهنمای تگ‌ها PDF",
+      "path": "05 - راهنمای تگ‌ها PDF",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "3",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "extensions": [
+        "pdf"
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "مستندات تکمیلی شرایط خاص",
+      "path": "06 - مستندات تکمیلی شرایط خاص",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "4",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "condition": "special"
+    },
+    {
+      "id": "photos",
+      "title": "عکس پرسنلی اعضا",
+      "path": "07 - عکس پرسنلی اعضا",
+      "required": true,
+      "minFiles": 1,
+      "source": {
+        "document": "coding",
+        "pdfPage": 9,
+        "appendix": 1,
+        "clause": "5",
+        "section": 4,
+        "status": "extracted"
+      },
+      "kind": "official",
+      "humanReview": true,
+      "perMember": true
+    },
+    {
+      "id": "association-evidence",
+      "title": "شواهد انجمن برای داوری",
+      "path": "08 - شواهد انجمن برای داوری",
+      "required": true,
+      "kind": "official",
+      "humanReview": true,
+      "source": {
+        "document": "coding",
+        "pdfPage": 10,
+        "appendix": 1,
+        "section": 6,
+        "clause": "نمون‌برگ ۲",
+        "status": "extracted"
+      },
+      "guide": "تصویر ثبت‌نام، برنامه سالانه، صورت‌جلسه و تقسیم وظایف، گزارش مهرشده مدرسه و گواهی تیم‌های ثبت‌نام‌شده را طبق نمون‌برگ ۲ بررسی کنید."
+    }
+  ],
+  "eligibilitySource": {
+    "document": "coding",
+    "pdfPage": 2,
+    "appendix": 1,
+    "section": "پ",
+    "clause": "جدول ردیف 1",
+    "status": "extracted"
+  },
+  "focus": "کانال انجمن را راه‌اندازی کنید، نقش اعضا را تقسیم کنید و فعالیت‌های کانال، تگ‌ها و گزارش‌های دوره‌ای را منظم کنید.",
+  "rubric": {
+    "page": 10,
+    "criteria": [
+      {
+        "title": "مستندات و شواهد ثبت‌نام",
+        "points": 9
+      },
+      {
+        "title": "نظم، دسته‌بندی و اعضای کانال",
+        "points": 13
+      },
+      {
+        "title": "فعالیت‌های ترویجی",
+        "points": 16
+      },
+      {
+        "title": "تولید محتوا",
+        "points": 19
+      },
+      {
+        "title": "آموزش و رویداد علمی",
+        "points": 12
+      },
+      {
+        "title": "فعالیت خلاقانه",
+        "points": 4
+      },
+      {
+        "title": "اطلاع‌رسانی و مشارکت با قطب",
+        "points": 12
+      },
+      {
+        "title": "مصاحبه و راستی‌آزمایی",
+        "points": 15
+      }
+    ]
+  }
+}

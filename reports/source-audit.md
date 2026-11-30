@@ -1,0 +1,2 @@
+- کدنویسی و هوش مصنوعی.pdf: SHA256 `b32bb7aa5f3a0447745dbb7dbde1b0278eff68612d6beba6073e36c3de471861`
+- شیوه نامه هشتمین دوره جشنواره 1406-1405.pdf: SHA256 `73c0bb1138cc73ab614bc6ceda13dacf6da9d1fd6f08104ee5cc3bfa440cc79b`
