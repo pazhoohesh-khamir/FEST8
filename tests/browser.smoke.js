@@ -50,6 +50,14 @@ async function main() {
       execFileSync('python', ['-c', decompress, await download.path(), join(temp, track.id)]);
     }
 
+    for (const track of tracks) {
+      const extracted = join(temp, track.id);
+      const cmd = readFileSync(join(extracted, 'بررسی مستندات پروژه.cmd'), 'ascii');
+      const payload = Buffer.from(cmd.trimEnd().split('\r\n').at(-1), 'base64').toString('utf8');
+      const [, html] = payload.match(/Start-ProjectChecker \$env:FEST8_CHECKER_PATH '([^']+)'/);
+      writeFileSync(join(extracted, 'بررسی مستندات پروژه.html'), Buffer.from(html, 'base64'));
+    }
+
     await page.context().setOffline(true);
     const offlineRequests = [];
     page.on('request', request => {
@@ -89,6 +97,14 @@ async function main() {
     await page.click('#choose-folder');
     await (await chooser).setFiles(folder);
     await page.getByText('در بررسی اولیه ایرادی پیدا نشد. موارد زیر را مرور کنید.').waitFor();
+    assert.equal(await page.locator('#result .red').count(), 0);
+    const report = join(extracted, 'automatic.html');
+    const html = readFileSync(join(extracted, 'بررسی مستندات پروژه.html'), 'utf8');
+    const initial = [{ path: identity.path + '/نمونه.txt', size: 12 }];
+    writeFileSync(report, html.replace('const INITIAL_FILES = null;', 'const INITIAL_FILES = ' + JSON.stringify(initial) + ';'));
+    await page.goto(pathToFileURL(report).href);
+    await page.getByText('در بررسی اولیه ایرادی پیدا نشد. موارد زیر را مرور کنید.').waitFor();
+    assert.ok(!(await page.locator('#choose-folder').isVisible()));
     assert.equal(await page.locator('#result .red').count(), 0);
     assert.deepEqual(offlineRequests, []);
     assert.deepEqual(errors, []);

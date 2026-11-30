@@ -1,7 +1,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from zipfile import ZipFile
+from base64 import b64decode
 import hashlib
+import re
 import json
 import subprocess
 import sys
@@ -29,9 +31,13 @@ for path in paths:
     with ZipFile(docs / 'downloads' / f"{schema['id']}.zip") as bundle:
         assert bundle.testzip() is None
         folders = ['پوشه اثر/'] + ['پوشه اثر/' + item['path'] + '/' for item in schema['documents']]
-        assert bundle.namelist() == ['بررسی مستندات پروژه.html', *folders]
+        assert bundle.namelist() == ['بررسی مستندات پروژه.cmd', *folders]
         assert all(bundle.getinfo(folder).is_dir() and bundle.getinfo(folder).file_size == 0 for folder in folders)
-        check = bundle.read('بررسی مستندات پروژه.html').decode()
+        cmd = bundle.read('بررسی مستندات پروژه.cmd')
+        assert b'\r\nexit /b %errorlevel%\r\n' in cmd
+        source = b64decode(cmd.splitlines()[-1], validate=True).decode()
+        html = re.search(r"Start-ProjectChecker \$env:FEST8_CHECKER_PATH '([^']+)'", source)[1]
+        check = b64decode(html, validate=True).decode()
         assert schema['id'] in check and "connect-src 'none'" in check
         assert 'id="track"' not in check and 'schema-editor' not in check
 
